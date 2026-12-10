@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6fb">
+  <title>Marico GT Voice Desk</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/app.js" type="module"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7 3H4a1 1 0 0 0-1 1 17 17 0 0 0 17 17 1 1 0 0 0 1-1v-3a1 1 0 0 0-.8-1l-4-.8a1 1 0 0 0-.9.3l-1.6 1.6a14 14 0 0 1-6.8-6.8l1.6-1.6a1 1 0 0 0 .3-.9L8 3.8A1 1 0 0 0 7 3Z"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11v1a7 7 0 0 0 14 0v-1m-7 8v3m-3 0h6"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l2 13H3L5 8Zm4 2V6a3 3 0 0 1 6 0v4"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></symbol>
+    <symbol id="i-log" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 9h6m-6 4h6m-6 4h3"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6m-5 0v7l-5 9a1 1 0 0 0 1 2h12a1 1 0 0 0 1-2l-5-9V3M8 15h8"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4V9Zm13 0a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m4 4 16 8-16 8 3-8-3-8Zm3 8h13"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="top-inner">
+      <div class="brand"><div class="brand-mark" aria-hidden="true">M</div><div><strong>Marico</strong><span>General Trade</span></div></div>
+      <nav class="tabs" aria-label="Workspace">
+        <button class="tab active" id="tab-console" aria-current="page"><svg><use href="#i-phone"/></svg>Call desk</button>
+        <button class="tab" id="tab-log"><svg><use href="#i-log"/></svg>Activity</button>
+      </nav>
+      <span class="environment"><span></span> Simulation</span>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="page-heading">
+      <div><h1 id="page-title">GT Voice Desk</h1><p id="page-subtitle">Run a simulated retailer call and verify the result.</p></div>
+      <button id="scenario-open" class="secondary"><svg><use href="#i-flask"/></svg>Test scenarios</button>
+    </section>
+
+    <div id="notice" class="notice" role="alert" hidden></div>
+
+    <section id="console" class="layout" aria-label="Call desk">
+      <aside class="profile panel">
+        <div class="panel-heading"><h2 id="retailer-heading">Retailer queue</h2><svg><use href="#i-grid"/></svg></div>
+        <label for="retailer" id="retailer-label">Retailer</label>
+        <select id="retailer" aria-describedby="eligibility" disabled><option>Loading retailers…</option></select>
+        <div id="profile-body" hidden>
+          <div class="shop-heading"><div class="shop-avatar" id="shop-initials"></div><div><strong id="shop-name"></strong><p id="shop-city"></p></div></div>
+          <dl class="facts">
+            <div><dt>Retailer ID</dt><dd id="shop-id"></dd></div>
+            <div><dt>Distributor</dt><dd id="shop-dist"></dd></div>
+            <div><dt>Preferred language</dt><dd id="shop-language"></dd></div>
+            <div class="outreach-detail"><dt>Calling window</dt><dd id="shop-window"></dd></div>
+            <div class="outreach-detail"><dt>Typical order</dt><dd id="shop-basket"></dd></div>
+          </dl>
+          <div class="snapshot"><label for="call-time"><svg><use href="#i-clock"/></svg>Simulated time</label><input id="call-time" type="time" value="16:00" required><small id="demo-date">20 Nov 2026 · IST</small></div>
+          <p id="eligibility" class="eligibility"></p>
+          <button id="catalogue-open" class="secondary full"><svg><use href="#i-grid"/></svg>Distributor catalogue</button>
+        </div>
+      </aside>
+
+      <section class="conversation panel" aria-label="Conversation">
+        <div class="panel-heading conversation-heading">
+          <div><h2>Conversation</h2><p id="conversation-note">Outbound voice simulation</p></div>
+          <div class="conversation-options">
+            <label class="sr-only" for="call-mode">Conversation mode</label>
+            <select id="call-mode" hidden>
+              <option value="live">Live Marico outreach</option>
+              <option value="retail" selected>Turn-based outreach</option>
+              <option value="shop">Live shop orders</option>
+            </select>
+            <span id="call-status" class="pill neutral"><span></span>Ready</span>
+          </div>
+        </div>
+        <div id="transcript" class="transcript" role="log" aria-live="polite">
+          <div class="empty-state">
+            <div class="wave-icon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <h3>Ready to call</h3>
+            <p>Start the call to hear the agent greet the retailer in their preferred language.</p>
+          </div>
+        </div>
+        <div class="controls">
+          <div class="call-controls">
+            <button id="call-button" class="primary" disabled><svg><use href="#i-phone"/></svg><span>Start call</span></button>
+            <button id="mic-button" class="secondary square" aria-label="Record a reply" title="Record a reply" disabled><svg><use href="#i-mic"/></svg></button>
+            <button id="sound-button" class="secondary square" aria-label="Mute agent audio" title="Mute agent audio" aria-pressed="false"><svg><use href="#i-volume"/></svg></button>
+            <label class="handsfree" id="handsfree-control"><input id="handsfree" type="checkbox">Hands-free</label>
+          </div>
+          <p id="voice-hint" class="voice-hint" aria-live="polite">Allow microphone access when you reply.</p>
+          <form id="reply-form" class="reply-form">
+            <label class="sr-only" for="reply">Type a retailer reply</label>
+            <input id="reply" type="text" maxlength="600" placeholder="Or type a retailer reply…" autocomplete="off" disabled>
+            <button id="send" class="secondary square" aria-label="Send reply" title="Send reply" disabled><svg><use href="#i-send"/></svg></button>
+          </form>
+        </div>
+      </section>
+
+      <aside class="order panel">
+        <div class="panel-heading"><h2>Order draft</h2><svg><use href="#i-bag"/></svg></div>
+        <div id="order-body" class="order-body">
+          <p class="empty-copy">Items appear here as the retailer adds them.</p>
+        </div>
+        <div class="order-footer">
+          <div class="total-line"><span>Billing total</span><strong id="order-total">₹0</strong></div>
+          <p id="order-status">The retailer confirms the order by voice.</p>
+          <button id="export-order" class="secondary full" hidden><svg><use href="#i-log"/></svg>Download order JSON</button>
+        </div>
+        <section id="pack-quote" class="pack-quote" aria-live="polite" hidden>
+          <h3>Pack comparison</h3>
+          <p id="pack-quote-target"></p>
+          <div id="pack-quote-options"></div>
+        </section>
+        <section id="purchase-record" class="pack-quote" aria-live="polite" hidden>
+          <h3>Last purchase on record</h3>
+          <p id="purchase-record-date" class="empty-copy"></p>
+          <div id="purchase-record-items"></div>
+        </section>
+        <div id="reasons" class="reasons" hidden><h3>Why these recommendations</h3><div id="reason-list"></div></div>
+      </aside>
+    </section>
+
+    <section id="activity" class="panel activity" aria-label="Activity" hidden>
+      <div class="panel-heading"><div><h2>Call outcomes</h2><p>Orders, callbacks and escalations saved by the simulator.</p></div><button id="refresh" class="secondary">Refresh</button></div>
+      <div id="activity-content" class="activity-content"></div>
+    </section>
+  </main>
+
+  <dialog id="scenario-dialog" aria-labelledby="scenarios-title">
+    <div class="dialog-heading"><div><h2 id="scenarios-title">Test scenarios</h2><p>Pick an unscripted case or draw three from the live evaluation list.</p></div><button class="secondary square close" aria-label="Close test scenarios">×</button></div>
+    <div class="dialog-toolbar"><button id="draw" class="primary"><svg><use href="#i-flask"/></svg>Draw three</button><button id="all-cases" class="secondary">Show all cases</button></div>
+    <div id="scenario-list" class="scenario-list"></div>
+  </dialog>
+
+  <dialog id="catalogue-dialog" aria-labelledby="catalogue-title">
+    <div class="dialog-heading"><div><h2 id="catalogue-title">Distributor catalogue</h2><p id="catalogue-note"></p></div><button class="secondary square close" aria-label="Close catalogue">×</button></div>
+    <div class="table-scroll"><table><thead><tr><th>SKU</th><th>Product</th><th>Pack</th><th>Units</th><th>Billing</th><th>MRP</th></tr></thead><tbody id="catalogue-list"></tbody></table></div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "order_id": "ORD-DEMO-R003",
+  "retailer_id": "R003",
+  "distributor_id": "D001",
+  "confirmation_status": "confirmed",
+  "confirmed_at": "2026-11-20T16:00:00+05:30",
+  "lines": [
+    {
+      "sku_id": "P001",
+      "product_name": "Parachute Coconut Oil",
+      "pack_size": "500 ml",
+      "selling_unit": "piece",
+      "quantity_units": 15,
+      "unit_billing_price_inr": 176,
+      "line_value_inr": 2640
+    },
+    {
+      "sku_id": "P006",
+      "product_name": "Saffola Gold",
+      "pack_size": "1 litre",
+      "selling_unit": "1-litre pack",
+      "quantity_units": 10,
+      "unit_billing_price_inr": 168,
+      "line_value_inr": 1680
+    }
+  ],
+  "order_value_inr": 4320,
+  "distributor_acknowledgement": "SIM-ORD-DEMO-R003"
+}
